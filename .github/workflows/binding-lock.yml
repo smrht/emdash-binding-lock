@@ -1,0 +1,33 @@
+name: Cloudflare binding lock check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-bindings:
+    name: Verify Cloudflare bindings against binding-lock.json
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22 (for evaluating cloudflare.config.ts)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python 3.12+
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check bindings before deploy (no Cloudflare API token needed)
+        run: |
+          python3 scripts/binding_lock.py check \
+            --lock binding-lock.json \
+            --config cloudflare.config.ts

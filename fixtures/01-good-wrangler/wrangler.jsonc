@@ -1,0 +1,33 @@
+{
+  // Typical EmDash 1.8 site on Cloudflare Workers (before @astrojs/cloudflare 15 migration)
+  "name": "acme-emdash-blog",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "acme-blog-prod",
+      "database_id": "11111111-2222-4333-8444-555555555555",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "acme-blog-media",
+    },
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "aaaaaaaabbbbbbbbccccccccdddddddd",
+    },
+  ],
+  "images": {
+    "binding": "IMAGES",
+  },
+  "triggers": {
+    "crons": ["* * * * *"],
+  },
+}
